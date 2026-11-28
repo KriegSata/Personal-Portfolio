@@ -24,6 +24,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+::selection { background: var(--color-gold); color: var(--color-ink); }
+
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 body {
@@ -91,6 +93,9 @@ main .container, .marquee-track { position: relative; z-index: 3; }
   text-decoration: none; color: var(--color-white);
   text-shadow: 0 1px 10px rgb(60 0 8 / 0.5);
 }
+/* header turns dark-on-light over light sections (set by JS from data-theme) */
+.site-header[data-on="light"] .brand { color: var(--color-ink); text-shadow: none; }
+.site-header[data-on="light"] .brand .gold { color: var(--color-red); }
 .nav-pill {
   display: flex; align-items: center; gap: 0.25rem;
   background: rgb(128 9 20 / 0.92); color: var(--color-white);
@@ -103,6 +108,7 @@ main .container, .marquee-track { position: relative; z-index: 3; }
   text-decoration: none; font-weight: 600; font-size: 0.95rem;
 }
 .nav-menu a:hover { background: rgb(255 255 255 / 0.12); }
+.nav-menu a.active { background: rgb(255 255 255 / 0.12); color: var(--color-gold); } /* gold on deep red: 5.08:1 */
 .nav-toggle {
   display: none; font: inherit; font-weight: 600; cursor: pointer;
   background: none; color: var(--color-white);
@@ -144,6 +150,16 @@ main .container, .marquee-track { position: relative; z-index: 3; }
 .tagline { font-size: 1.2rem; max-width: 50ch; margin: 0 auto 2.25rem; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 3;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0.25rem;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700;
+  text-shadow: none; opacity: 0.9;
+}
+.scroll-cue svg { animation: cue-bounce 1.6s ease-in-out infinite; }
+@keyframes cue-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+body.paused .scroll-cue svg { animation-play-state: paused; }
+
 .btn {
   display: inline-flex; align-items: center; gap: 0.7rem;
   padding: 0.5rem 1.4rem 0.5rem 0.5rem; border-radius: 999px; text-shadow: none;
@@ -179,12 +195,21 @@ body.paused .marquee-track { animation-play-state: paused; }
 .projects-grid { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
 .project-card {
   border: 2px solid #E5E5E5; border-radius: 20px; overflow: hidden;
-  display: flex; flex-direction: column; transition: border-color 200ms;
+  display: flex; flex-direction: column;
+  transition: transform 250ms, box-shadow 250ms, border-color 200ms;
   background: var(--color-white);
 }
-.project-card:hover, .project-card:focus-within { border-color: var(--color-gold-dark); }
-.card-media { position: relative; }
-.card-media img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: var(--color-alt); }
+.project-card:hover, .project-card:focus-within {
+  border-color: var(--color-gold-dark);
+  transform: translateY(-4px); box-shadow: 0 14px 34px rgb(26 26 26 / 0.12);
+}
+.card-media { position: relative; overflow: hidden; }
+.card-media img {
+  width: 100%; aspect-ratio: 2.6 / 1; object-fit: cover; object-position: center top;
+  background: var(--color-alt); /* 2.6:1 crops the stats row off GitHub's preview cards */
+  transition: transform 500ms;
+}
+.project-card:hover .card-media img, .project-card:focus-within .card-media img { transform: scale(1.04); }
 .card-overlay {
   position: absolute; inset: auto 0 0 0; padding: 2rem 1.25rem 1rem;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
@@ -203,10 +228,20 @@ body.paused .marquee-track { animation-play-state: paused; }
 .card-body p { margin: 0; }
 .card-body a { margin-top: auto; color: var(--color-red); font-weight: 700; }
 
-/* Dark statement section with checklist */
-.statement { padding: 6.5rem 0; position: relative; overflow: hidden; }
+/* Dark statement section: pinned while its checklist scrubs in (like the reference's sticker sections).
+   No overflow:hidden here — any overflow on an ancestor breaks position:sticky. */
+.statement { height: 240vh; position: relative; }
+.statement-pin {
+  position: sticky; top: 0; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; padding: 5rem 0;
+}
 .checklist { display: grid; gap: 1.1rem; max-width: 46rem; }
 .checklist li { display: flex; gap: 0.9rem; align-items: flex-start; font-size: 1.1rem; }
+.js-enabled .checklist li {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 500ms, transform 500ms;
+}
+.js-enabled .checklist li.on { opacity: 1; transform: none; }
 .check {
   display: inline-grid; place-items: center; flex-shrink: 0;
   width: 1.9rem; height: 1.9rem; margin-top: 0.1rem;
@@ -264,9 +299,53 @@ body.paused .marquee-track { animation-play-state: paused; }
 }
 .footer-bar p { margin: 0; }
 
+/* Word-by-word mask reveal (created by JS, so no-JS text stays visible) */
+.w-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.w {
+  display: inline-block; opacity: 0; transform: translateY(115%);
+  transition: transform 550ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 400ms;
+}
+.w.on { opacity: 1; transform: none; }
+
+/* Loader: dark panel that wipes up with a curved bottom edge (the reference's arc reveal).
+   It is 112vh tall so the rounded corners stay below the viewport until the wipe starts. */
+#loader {
+  display: none;
+  position: fixed; left: 0; right: 0; top: 0; height: 112vh; z-index: 200;
+  place-items: center; background: var(--color-red-night);
+  border-radius: 0 0 50% 50% / 0 0 11vh 11vh;
+  transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.js-enabled #loader { display: grid; }
+#loader.done { transform: translateY(-105%); }
+.loader-inner {
+  display: grid; place-items: center; gap: 1.1rem;
+  animation: loader-in 550ms cubic-bezier(0.22, 0.61, 0.36, 1) 120ms both;
+}
+@keyframes loader-in { from { opacity: 0; transform: translateY(16px); } }
+.loader-brand {
+  font-family: var(--font-display); text-transform: uppercase;
+  font-size: clamp(2.5rem, 8vw, 5rem); color: var(--color-white);
+}
+body.loading { overflow: hidden; }
+
+/* Hero sub-elements wait for the loader wipe, then rise in sequence */
+.js-enabled .hero.pre .eyebrow,
+.js-enabled .hero.pre .tagline,
+.js-enabled .hero.pre .hero-actions,
+.js-enabled .hero.pre .scroll-cue { opacity: 0; transform: translateY(16px); }
+.js-enabled .hero.pre .scroll-cue { transform: translate(-50%, 16px); }
+.hero .eyebrow, .hero .tagline, .hero .hero-actions, .hero .scroll-cue {
+  transition: opacity 500ms ease, transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.hero .eyebrow { transition-delay: 80ms; }
+.hero .tagline { transition-delay: 220ms; }
+.hero .hero-actions { transition-delay: 360ms; }
+.hero .scroll-cue { transition-delay: 500ms; }
+
 /* Global pause button (WebGL + marquee) */
 .motion-toggle {
-  position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 50;
   font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
   color: var(--color-white); background: var(--color-red-deep);
   border: 1px solid var(--color-gold); border-radius: 999px; padding: 0.4rem 0.95rem;
@@ -288,4 +367,8 @@ body.paused .marquee-track { animation-play-state: paused; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .js-enabled [data-fade] { opacity: 1; transform: none; }
+  .js-enabled .checklist li { opacity: 1; transform: none; }
+  .w { opacity: 1 !important; transform: none !important; }
+  .js-enabled #loader { display: none; } /* no wipe: content shows immediately */
+  .scroll-cue svg { animation: none; }
 }

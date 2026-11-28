@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaleb (KriegSata) | Developer portfolio</title>
   <meta name="description" content="Kaleb builds AI tools, full-stack web apps and 3D web experiences, including Shellfie, RAGnarock and a restaurant operations PWA.">
+  <meta name="theme-color" content="#B3121F">
+  <meta property="og:title" content="Kaleb (KriegSata) | Developer portfolio">
+  <meta property="og:description" content="AI tools, full-stack web apps and 3D web experiences.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3121F'/%3E%3Cpath d='M32 13 53 47 11 47z' fill='%23D4AF37'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
     { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
@@ -13,11 +18,17 @@
   <script src="scene.js" type="module"></script>
 </head>
 <body>
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="loader-mark" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 1 33 29 1 29z" fill="#D4AF37"/></svg>
+      <span class="loader-brand">Krieg<span class="gold">Sata</span></span>
+    </div>
+  </div>
   <a class="skip-link" href="#hero">Skip to content</a>
 
   <canvas id="gl-canvas" aria-hidden="true"></canvas>
 
-  <header class="site-header">
+  <header class="site-header" data-on="dark">
     <a class="brand" href="#hero">Krieg<span class="gold">Sata</span></a>
     <nav class="nav-pill" aria-label="Main">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
@@ -32,7 +43,7 @@
   </header>
 
   <main id="main">
-    <section id="hero" class="hero band-red">
+    <section id="hero" class="hero band-red" data-theme="dark">
       <div class="container">
         <p class="eyebrow">
           <img class="avatar" src="https://avatars.githubusercontent.com/u/191159968?v=4&amp;s=64" alt="" width="28" height="28">
@@ -45,21 +56,24 @@
           <a class="btn btn-secondary" href="#projects">See my projects</a>
         </div>
       </div>
+      <span class="scroll-cue" aria-hidden="true">Scroll
+        <svg width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
     </section>
 
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee" data-theme="light" aria-hidden="true">
       <div class="marquee-track">
         <span>AI tools &#9679; Web apps &#9679; WebGL &#9679; Python &#9679; TypeScript &#9679; Since 2024 &#9679; 15 public repos &#9679;&nbsp;</span>
         <span>AI tools &#9679; Web apps &#9679; WebGL &#9679; Python &#9679; TypeScript &#9679; Since 2024 &#9679; 15 public repos &#9679;&nbsp;</span>
       </div>
     </div>
 
-    <section id="projects" class="section" data-fade>
+    <section id="projects" class="section" data-theme="light">
       <div class="container">
-        <h2 class="display">Selected <span class="accent">projects</span></h2>
+        <h2 class="display" data-scrub>Selected <span class="accent">projects</span></h2>
         <!-- Images are GitHub's social preview cards; set a custom one in each repo's settings to change them. -->
         <ul class="projects-grid">
-          <li class="project-card">
+          <li class="project-card" data-fade>
             <div class="card-media">
               <img src="https://opengraph.githubassets.com/1/KriegSata/KuhGungGeng" alt="GitHub preview card for the Shellfie repository" loading="lazy" width="1200" height="600">
               <div class="card-overlay"><h3>Shellfie</h3><span class="chip">AI</span></div>
@@ -69,7 +83,7 @@
               <a href="https://github.com/KriegSata/KuhGungGeng">View on GitHub</a>
             </div>
           </li>
-          <li class="project-card">
+          <li class="project-card" data-fade>
             <div class="card-media">
               <img src="https://opengraph.githubassets.com/1/KriegSata/RAGnarock" alt="GitHub preview card for the RAGnarock repository" loading="lazy" width="1200" height="600">
               <div class="card-overlay"><h3>RAGnarock</h3><span class="chip">AI</span></div>
@@ -79,7 +93,7 @@
               <a href="https://github.com/KriegSata/RAGnarock">View on GitHub</a>
             </div>
           </li>
-          <li class="project-card">
+          <li class="project-card" data-fade>
             <div class="card-media">
               <img src="https://opengraph.githubassets.com/1/KriegSata/BussenggBelll2" alt="GitHub preview card for the Tong Seafood Buffet Operations repository" loading="lazy" width="1200" height="600">
               <div class="card-overlay"><h3>Tong Buffet Operations</h3><span class="chip">Web app</span></div>
@@ -89,7 +103,7 @@
               <a href="https://github.com/KriegSata/BussenggBelll2">View on GitHub</a>
             </div>
           </li>
-          <li class="project-card">
+          <li class="project-card" data-fade>
             <div class="card-media">
               <img src="https://opengraph.githubassets.com/1/KriegSata/GDGoC-CTU" alt="GitHub preview card for the GDGoC CTU repository" loading="lazy" width="1200" height="600">
               <div class="card-overlay"><h3>GDGoC CTU</h3><span class="chip">3D</span></div>
@@ -99,7 +113,7 @@
               <a href="https://github.com/KriegSata/GDGoC-CTU">View on GitHub</a>
             </div>
           </li>
-          <li class="project-card">
+          <li class="project-card" data-fade>
             <div class="card-media">
               <img src="https://opengraph.githubassets.com/1/KriegSata/Interactive-Student-Enrollment-Records-Management-System" alt="GitHub preview card for the Student Enrollment System repository" loading="lazy" width="1200" height="600">
               <div class="card-overlay"><h3>Enrollment System</h3><span class="chip">Java</span></div>
@@ -109,7 +123,7 @@
               <a href="https://github.com/KriegSata/Interactive-Student-Enrollment-Records-Management-System">View on GitHub</a>
             </div>
           </li>
-          <li class="project-card">
+          <li class="project-card" data-fade>
             <div class="card-media">
               <img src="https://opengraph.githubassets.com/1/KriegSata/OceanTest-main" alt="GitHub preview card for the OceanTest fishing game repository" loading="lazy" width="1200" height="600">
               <div class="card-overlay"><h3>OceanTest</h3><span class="chip">Game</span></div>
@@ -123,59 +137,61 @@
       </div>
     </section>
 
-    <section id="statement" class="statement" data-fade>
-      <div class="container">
-        <h2 class="display">Built <span class="gold">right</span>.</h2>
-        <ul class="checklist">
-          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Private by default</strong> &mdash; data stays on the user's machine where it can.</span></li>
-          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Secure from day one</strong> &mdash; sessions, CSRF checks, rate limits and upload limits go in first.</span></li>
-          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Tested &amp; documented</strong> &mdash; one-command setup, automated tests, READMEs that explain how it works.</span></li>
-          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Accessible by default</strong> &mdash; keyboard, contrast and motion controls on every project.</span></li>
-        </ul>
+    <section id="statement" class="statement" data-theme="dark">
+      <div class="statement-pin">
+        <div class="container">
+          <h2 class="display" data-scrub>Built <span class="gold">right</span>.</h2>
+          <ul class="checklist">
+            <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Private by default</strong> &mdash; data stays on the user's machine where it can.</span></li>
+            <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Secure from day one</strong> &mdash; sessions, CSRF checks, rate limits and upload limits go in first.</span></li>
+            <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Tested &amp; documented</strong> &mdash; one-command setup, automated tests, READMEs that explain how it works.</span></li>
+            <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Accessible by default</strong> &mdash; keyboard, contrast and motion controls on every project.</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="now" class="section section-alt" data-fade>
+    <section id="now" class="section section-alt" data-theme="light">
       <div class="container">
-        <h2 class="display">Right <span class="accent">now</span></h2>
+        <h2 class="display" data-scrub>Right <span class="accent">now</span></h2>
         <ul class="now-list">
-          <li><span class="now-label">Working on</span>Machine learning</li>
-          <li><span class="now-label">Learning</span>Apache Kafka</li>
-          <li><span class="now-label">Looking to collaborate on</span>Penetration testing</li>
-          <li><span class="now-label">Ask me about</span>Linux</li>
-          <li><span class="now-label">Fun fact</span>I love coffee</li>
+          <li data-fade><span class="now-label">Working on</span>Machine learning</li>
+          <li data-fade><span class="now-label">Learning</span>Apache Kafka</li>
+          <li data-fade><span class="now-label">Looking to collaborate on</span>Penetration testing</li>
+          <li data-fade><span class="now-label">Ask me about</span>Linux</li>
+          <li data-fade><span class="now-label">Fun fact</span>I love coffee</li>
         </ul>
       </div>
     </section>
 
-    <section id="services" class="section" data-fade>
+    <section id="services" class="section" data-theme="light">
       <div class="container">
-        <h2 class="display">Services <span class="accent">&amp; skills</span></h2>
+        <h2 class="display" data-scrub>Services <span class="accent">&amp; skills</span></h2>
         <ul class="service-lines">
-          <li>
+          <li data-fade>
             <span class="line">AI &amp; machine learning</span>
             <p>Image classifiers and retrieval-augmented assistants, from the model to an app people can use.</p>
           </li>
-          <li>
+          <li data-fade>
             <span class="line">Full-stack web apps</span>
             <p>PWAs and APIs with Node.js, FastAPI and PostgreSQL, built for real day-to-day operations.</p>
           </li>
-          <li>
+          <li data-fade>
             <span class="line">3D on the web</span>
             <p>WebGL and Three.js scenes that react to the cursor, like the shards floating behind this page.</p>
           </li>
         </ul>
-        <ul class="tags" aria-label="Skills">
+        <ul class="tags" aria-label="Skills" data-fade>
           <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C</li><li>React</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>PyTorch</li><li>Three.js</li><li>WebGL</li><li>Godot</li><li>Docker</li><li>Linux</li><li>Git</li>
         </ul>
       </div>
     </section>
 
-    <section id="contact" class="contact band-red" data-fade>
+    <section id="contact" class="contact band-red" data-theme="dark">
       <div class="container">
-        <h2 class="display contact-title">Let's build <span class="gold">something</span> together</h2>
-        <p>Have a project in mind, or want to team up on a pentest? Send me a message.</p>
-        <p><a class="btn btn-primary" href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/"><span class="btn-arrow" aria-hidden="true">&rarr;</span>Message me on LinkedIn</a></p>
+        <h2 class="display contact-title" data-scrub>Let's build <span class="gold">something</span> together</h2>
+        <p data-fade>Have a project in mind, or want to team up on a pentest? Send me a message.</p>
+        <p data-fade><a class="btn btn-primary" href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/"><span class="btn-arrow" aria-hidden="true">&rarr;</span>Message me on LinkedIn</a></p>
         <!-- No public email on the GitHub profile yet. To add one:
         <p><a class="btn btn-secondary" href="mailto:you@example.com">Email me</a></p>
         <p class="email">you@example.com</p> -->
@@ -183,7 +199,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-theme="dark">
     <div class="container footer-grid">
       <div class="footer-brand">
         <p class="brand">Krieg<span class="gold">Sata</span></p>

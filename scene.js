@@ -72,20 +72,22 @@ try {
     clearcoat: 1, clearcoatRoughness: 0.15, envMapIntensity: 1.2,
   });
 
-  const COUNT = 22;
+  const COUNT = window.innerWidth < 768 ? 34 : 54; // fewer on small screens to protect fill rate
   const shards = [];
   for (let i = 0; i < COUNT; i++) {
     const pick = Math.random();
     const material = pick < 0.62 ? glass : pick < 0.85 ? redGlass : goldSolid;
     const mesh = new THREE.Mesh(geometry, material);
-    // Keep the middle clearer so text stays readable; shards cluster toward the edges.
+    const s = 0.35 + Math.random() * 1.35;
+    // Big shards keep clear of the center so text stays readable; small ones may drift closer.
     const side = Math.random() < 0.5 ? -1 : 1;
+    const minX = s < 0.7 ? 1.5 : 2.8;
     mesh.position.set(
-      side * (2.8 + Math.random() * 7.5),
-      -6 + Math.random() * 26,
-      -4.5 + Math.random() * 6,
+      side * (minX + Math.random() * 8),
+      // Evenly spaced (plus jitter) so every scroll position gets shards, not random clumps.
+      -6 + (i / COUNT) * 36 + (Math.random() - 0.5) * 2,
+      -5 + Math.random() * 7,
     );
-    const s = 0.5 + Math.random() * 1.1;
     mesh.scale.setScalar(s);
     mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
     mesh.userData = {
@@ -136,7 +138,7 @@ try {
     const t = clock.getElapsedTime();
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? window.scrollY / max : 0;
-    rig.position.y = progress * 24; // shards drift up through the page as you scroll
+    rig.position.y = -progress * 24; // drift down slowly, revealing the shard field (classic parallax)
     rig.rotation.z = progress * 0.12;
     if (parallax) {
       sway.rotation.y += (pointer.x * 0.12 - sway.rotation.y) * 0.05;
