@@ -4,107 +4,140 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaleb (KriegSata) | Developer portfolio</title>
-  <meta name="description" content="Kaleb builds AI tools, full-stack web apps and WebGL experiences, including Shellfie, RAGnarock and a restaurant operations PWA.">
+  <meta name="description" content="Kaleb builds AI tools, full-stack web apps and 3D web experiences, including Shellfie, RAGnarock and a restaurant operations PWA.">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
   <script src="script.js" defer></script>
+  <script src="scene.js" type="module"></script>
 </head>
 <body>
+  <a class="skip-link" href="#hero">Skip to content</a>
+
+  <canvas id="gl-canvas" aria-hidden="true"></canvas>
+
   <header class="site-header">
-    <nav class="nav" aria-label="Main">
-      <a class="nav-logo" href="#hero">Krieg<span class="gold">Sata</span></a>
+    <a class="brand" href="#hero">Krieg<span class="gold">Sata</span></a>
+    <nav class="nav-pill" aria-label="Main">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <ul id="nav-menu" class="nav-menu">
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#approach">Approach</a></li>
+        <li><a href="#now">Now</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="cta-pill" href="#contact">Work with me</a>
   </header>
 
-  <main>
-    <section id="hero" class="hero band-red has-gl" data-fade>
-      <canvas class="gl-tiles" aria-hidden="true"></canvas>
+  <main id="main">
+    <section id="hero" class="hero band-red">
       <div class="container">
         <p class="eyebrow">
           <img class="avatar" src="https://avatars.githubusercontent.com/u/191159968?v=4&amp;s=64" alt="" width="28" height="28">
           Kaleb &middot; @KriegSata
         </p>
-        <h1>I build AI tools, web apps and <span class="gold">3D</span> experiences.</h1>
+        <h1 class="display hero-title">AI tools, web apps <span class="amp">&amp;</span> <span class="gold">3D</span> experiences</h1>
         <p class="tagline">Currently working on machine learning and learning Kafka. Ask me about Linux, or about coffee.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Work with me</a>
+          <a class="btn btn-primary" href="#contact"><span class="btn-arrow" aria-hidden="true">&rarr;</span>Work with me</a>
           <a class="btn btn-secondary" href="#projects">See my projects</a>
         </div>
       </div>
-      <button class="motion-toggle" type="button" hidden>Pause animation</button>
     </section>
 
-    <section id="stats" class="band-red stats-band" data-fade aria-labelledby="stats-title">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI tools &#9679; Web apps &#9679; WebGL &#9679; Python &#9679; TypeScript &#9679; Since 2024 &#9679; 15 public repos &#9679;&nbsp;</span>
+        <span>AI tools &#9679; Web apps &#9679; WebGL &#9679; Python &#9679; TypeScript &#9679; Since 2024 &#9679; 15 public repos &#9679;&nbsp;</span>
+      </div>
+    </div>
+
+    <section id="projects" class="section" data-fade>
       <div class="container">
-        <h2 id="stats-title" class="visually-hidden">Key figures</h2>
-        <ul class="stats">
-          <li class="stat"><span class="stat-number">15</span><span class="stat-label">Public repositories</span></li>
-          <li class="stat"><span class="stat-number">7</span><span class="stat-label">Languages across my repos</span></li>
-          <li class="stat"><span class="stat-number">2024</span><span class="stat-label">Shipping code on GitHub since</span></li>
+        <h2 class="display">Selected <span class="accent">projects</span></h2>
+        <!-- Images are GitHub's social preview cards; set a custom one in each repo's settings to change them. -->
+        <ul class="projects-grid">
+          <li class="project-card">
+            <div class="card-media">
+              <img src="https://opengraph.githubassets.com/1/KriegSata/KuhGungGeng" alt="GitHub preview card for the Shellfie repository" loading="lazy" width="1200" height="600">
+              <div class="card-overlay"><h3>Shellfie</h3><span class="chip">AI</span></div>
+            </div>
+            <div class="card-body">
+              <p>A Philippine crab identification assistant. Take or upload a photo and a YOLOv8 classifier suggests the species, backed by a field guide and a reviewer queue.</p>
+              <a href="https://github.com/KriegSata/KuhGungGeng">View on GitHub</a>
+            </div>
+          </li>
+          <li class="project-card">
+            <div class="card-media">
+              <img src="https://opengraph.githubassets.com/1/KriegSata/RAGnarock" alt="GitHub preview card for the RAGnarock repository" loading="lazy" width="1200" height="600">
+              <div class="card-overlay"><h3>RAGnarock</h3><span class="chip">AI</span></div>
+            </div>
+            <div class="card-body">
+              <p>A local-first knowledge assistant. It indexes your own files and answers questions with source citations, using a local Ollama model when one is available.</p>
+              <a href="https://github.com/KriegSata/RAGnarock">View on GitHub</a>
+            </div>
+          </li>
+          <li class="project-card">
+            <div class="card-media">
+              <img src="https://opengraph.githubassets.com/1/KriegSata/BussenggBelll2" alt="GitHub preview card for the Tong Seafood Buffet Operations repository" loading="lazy" width="1200" height="600">
+              <div class="card-overlay"><h3>Tong Buffet Operations</h3><span class="chip">Web app</span></div>
+            </div>
+            <div class="card-body">
+              <p>An installable PWA that runs a buffet restaurant, with separate stations for the owner, manager, accountant, kitchen and waiters.</p>
+              <a href="https://github.com/KriegSata/BussenggBelll2">View on GitHub</a>
+            </div>
+          </li>
+          <li class="project-card">
+            <div class="card-media">
+              <img src="https://opengraph.githubassets.com/1/KriegSata/GDGoC-CTU" alt="GitHub preview card for the GDGoC CTU repository" loading="lazy" width="1200" height="600">
+              <div class="card-overlay"><h3>GDGoC CTU</h3><span class="chip">3D</span></div>
+            </div>
+            <div class="card-body">
+              <p>A Three.js hero for Google Developer Groups on Campus CTU: a glass logo that shatters into 28 shards on hover and springs back together.</p>
+              <a href="https://github.com/KriegSata/GDGoC-CTU">View on GitHub</a>
+            </div>
+          </li>
+          <li class="project-card">
+            <div class="card-media">
+              <img src="https://opengraph.githubassets.com/1/KriegSata/Interactive-Student-Enrollment-Records-Management-System" alt="GitHub preview card for the Student Enrollment System repository" loading="lazy" width="1200" height="600">
+              <div class="card-overlay"><h3>Enrollment System</h3><span class="chip">Java</span></div>
+            </div>
+            <div class="card-body">
+              <p>A Java console app with admin and student portals, built to practise object-oriented design. I led a team of three.</p>
+              <a href="https://github.com/KriegSata/Interactive-Student-Enrollment-Records-Management-System">View on GitHub</a>
+            </div>
+          </li>
+          <li class="project-card">
+            <div class="card-media">
+              <img src="https://opengraph.githubassets.com/1/KriegSata/OceanTest-main" alt="GitHub preview card for the OceanTest fishing game repository" loading="lazy" width="1200" height="600">
+              <div class="card-overlay"><h3>OceanTest</h3><span class="chip">Game</span></div>
+            </div>
+            <div class="card-body">
+              <p>A fishing game prototype built in the Godot engine.</p>
+              <a href="https://github.com/KriegSata/OceanTest-main">View on GitHub</a>
+            </div>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section id="projects" class="section" data-fade>
+    <section id="statement" class="statement" data-fade>
       <div class="container">
-        <h2>Selected <span class="gold-dark">projects</span></h2>
-        <!-- Images are GitHub's social preview cards; set a custom one in each repo's settings to change them. -->
-        <ul class="projects-grid">
-          <li class="project-card">
-            <img src="https://opengraph.githubassets.com/1/KriegSata/KuhGungGeng" alt="GitHub preview card for the Shellfie repository" loading="lazy" width="1200" height="600">
-            <h3>Shellfie</h3>
-            <p>A Philippine crab identification assistant. Take or upload a photo and a YOLOv8 classifier suggests the species, backed by a field guide and a reviewer queue.</p>
-            <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>React</li><li>YOLOv8</li></ul>
-            <a href="https://github.com/KriegSata/KuhGungGeng">View on GitHub</a>
-          </li>
-          <li class="project-card">
-            <img src="https://opengraph.githubassets.com/1/KriegSata/RAGnarock" alt="GitHub preview card for the RAGnarock repository" loading="lazy" width="1200" height="600">
-            <h3>RAGnarock</h3>
-            <p>A local-first knowledge assistant. It indexes your own files and answers questions with source citations, using a local Ollama model when one is available.</p>
-            <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>Ollama</li></ul>
-            <a href="https://github.com/KriegSata/RAGnarock">View on GitHub</a>
-          </li>
-          <li class="project-card">
-            <img src="https://opengraph.githubassets.com/1/KriegSata/BussenggBelll2" alt="GitHub preview card for the Tong Seafood Buffet Operations repository" loading="lazy" width="1200" height="600">
-            <h3>Tong Seafood Buffet Operations</h3>
-            <p>An installable PWA that runs a buffet restaurant, with separate stations for the owner, manager, accountant, kitchen and waiters.</p>
-            <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>PWA</li><li>PostgreSQL</li></ul>
-            <a href="https://github.com/KriegSata/BussenggBelll2">View on GitHub</a>
-          </li>
-          <li class="project-card">
-            <img src="https://opengraph.githubassets.com/1/KriegSata/GDGoC-CTU" alt="GitHub preview card for the GDGoC CTU repository" loading="lazy" width="1200" height="600">
-            <h3>GDGoC CTU identity page</h3>
-            <p>A Three.js hero for Google Developer Groups on Campus CTU: a glass logo that shatters into 28 shards on hover and springs back together.</p>
-            <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>Three.js</li><li>WebGL</li></ul>
-            <a href="https://github.com/KriegSata/GDGoC-CTU">View on GitHub</a>
-          </li>
-          <li class="project-card">
-            <img src="https://opengraph.githubassets.com/1/KriegSata/Interactive-Student-Enrollment-Records-Management-System" alt="GitHub preview card for the Student Enrollment System repository" loading="lazy" width="1200" height="600">
-            <h3>Student Enrollment System</h3>
-            <p>A Java console app with admin and student portals, built to practise object-oriented design. I led a team of three.</p>
-            <ul class="tags" aria-label="Built with"><li>Java</li><li>OOP</li></ul>
-            <a href="https://github.com/KriegSata/Interactive-Student-Enrollment-Records-Management-System">View on GitHub</a>
-          </li>
-          <li class="project-card">
-            <img src="https://opengraph.githubassets.com/1/KriegSata/OceanTest-main" alt="GitHub preview card for the OceanTest fishing game repository" loading="lazy" width="1200" height="600">
-            <h3>OceanTest</h3>
-            <p>A fishing game prototype built in the Godot engine.</p>
-            <ul class="tags" aria-label="Built with"><li>Godot</li><li>GDScript</li></ul>
-            <a href="https://github.com/KriegSata/OceanTest-main">View on GitHub</a>
-          </li>
+        <h2 class="display">Built <span class="gold">right</span>.</h2>
+        <ul class="checklist">
+          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Private by default</strong> &mdash; data stays on the user's machine where it can.</span></li>
+          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Secure from day one</strong> &mdash; sessions, CSRF checks, rate limits and upload limits go in first.</span></li>
+          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Tested &amp; documented</strong> &mdash; one-command setup, automated tests, READMEs that explain how it works.</span></li>
+          <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Accessible by default</strong> &mdash; keyboard, contrast and motion controls on every project.</span></li>
         </ul>
       </div>
     </section>
 
     <section id="now" class="section section-alt" data-fade>
       <div class="container">
-        <h2>Right <span class="gold-dark">now</span></h2>
+        <h2 class="display">Right <span class="accent">now</span></h2>
         <ul class="now-list">
           <li><span class="now-label">Working on</span>Machine learning</li>
           <li><span class="now-label">Learning</span>Apache Kafka</li>
@@ -115,79 +148,70 @@
       </div>
     </section>
 
-    <section id="approach" class="section" data-fade>
+    <section id="services" class="section" data-fade>
       <div class="container">
-        <h2>How I <span class="gold-dark">work</span></h2>
-        <div class="pillars">
-          <div class="pillar">
-            <span class="pillar-icon" aria-hidden="true">01</span>
-            <h3>Private by default</h3>
-            <p>Data stays on the user's machine where it can. RAGnarock indexes your files locally, and Shellfie strips photo metadata before storing anything.</p>
-          </div>
-          <div class="pillar">
-            <span class="pillar-icon" aria-hidden="true">02</span>
-            <h3>Secure from the start</h3>
-            <p>Sessions, CSRF checks, rate limits and upload limits go in on day one, not after launch.</p>
-          </div>
-          <div class="pillar">
-            <span class="pillar-icon" aria-hidden="true">03</span>
-            <h3>Tested and documented</h3>
-            <p>My projects come with a one-command setup, automated tests and a README that explains how they work.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services" class="section section-alt" data-fade>
-      <div class="container">
-        <h2>Services &amp; <span class="gold-dark">skills</span></h2>
-        <div class="services">
-          <div class="service">
-            <h3>AI &amp; machine learning</h3>
+        <h2 class="display">Services <span class="accent">&amp; skills</span></h2>
+        <ul class="service-lines">
+          <li>
+            <span class="line">AI &amp; machine learning</span>
             <p>Image classifiers and retrieval-augmented assistants, from the model to an app people can use.</p>
-          </div>
-          <div class="service">
-            <h3>Full-stack web apps</h3>
+          </li>
+          <li>
+            <span class="line">Full-stack web apps</span>
             <p>PWAs and APIs with Node.js, FastAPI and PostgreSQL, built for real day-to-day operations.</p>
-          </div>
-          <div class="service">
-            <h3>3D on the web</h3>
-            <p>WebGL and Three.js scenes that react to the cursor, like the tiles at the top of this page.</p>
-          </div>
-        </div>
+          </li>
+          <li>
+            <span class="line">3D on the web</span>
+            <p>WebGL and Three.js scenes that react to the cursor, like the shards floating behind this page.</p>
+          </li>
+        </ul>
         <ul class="tags" aria-label="Skills">
           <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C</li><li>React</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>PyTorch</li><li>Three.js</li><li>WebGL</li><li>Godot</li><li>Docker</li><li>Linux</li><li>Git</li>
         </ul>
       </div>
     </section>
 
-    <section id="contact" class="band-red contact has-gl" data-fade>
-      <canvas class="gl-tiles" aria-hidden="true"></canvas>
+    <section id="contact" class="contact band-red" data-fade>
       <div class="container">
-        <h2>Let's build something <span class="gold">together</span>.</h2>
+        <h2 class="display contact-title">Let's build <span class="gold">something</span> together</h2>
         <p>Have a project in mind, or want to team up on a pentest? Send me a message.</p>
-        <p><a class="btn btn-primary" href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/">Message me on LinkedIn</a></p>
+        <p><a class="btn btn-primary" href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/"><span class="btn-arrow" aria-hidden="true">&rarr;</span>Message me on LinkedIn</a></p>
         <!-- No public email on the GitHub profile yet. To add one:
         <p><a class="btn btn-secondary" href="mailto:you@example.com">Email me</a></p>
         <p class="email">you@example.com</p> -->
-        <ul class="social">
-          <li><a href="https://github.com/KriegSata">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/">LinkedIn</a></li>
-        </ul>
       </div>
-      <button class="motion-toggle" type="button" hidden>Pause animation</button>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand">Krieg<span class="gold">Sata</span></p>
+        <p>AI tools, web apps and 3D experiences, built right.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-heading">Explore</p>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#now">Now</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <p class="footer-heading">Elsewhere</p>
+        <ul>
+          <li><a href="https://github.com/KriegSata">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bar">
       <p>&copy; <span class="year">2026</span> Kaleb</p>
-      <ul class="social">
-        <li><a href="https://github.com/KriegSata">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/">LinkedIn</a></li>
-      </ul>
       <a href="#hero">Back to top</a>
     </div>
   </footer>
+
+  <button class="motion-toggle" type="button" aria-pressed="false">Pause animation</button>
 </body>
 </html>

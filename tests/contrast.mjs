@@ -30,6 +30,9 @@ const pairs = [
   ['dark gold on alt background', 'color-gold-dark', 'color-alt', 3],
   ['white on deep red (nav pill)', 'color-white', 'color-red-deep', 4.5],
   ['gold on deep red (nav logo, focus)', 'color-gold', 'color-red-deep', 3],
+  ['white on night red (statement)', 'color-white', 'color-red-night', 4.5],
+  ['gold on night red (statement)', 'color-gold', 'color-red-night', 3],
+  ['white on ink (CTA pill, footer)', 'color-white', 'color-ink', 4.5],
 ];
 
 let failed = false;
