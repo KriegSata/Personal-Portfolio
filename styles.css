@@ -48,7 +48,8 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
 .nav-logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; }
 .nav-menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .nav-menu a { text-decoration: none; font-weight: 600; padding: 0.5rem 0; display: inline-block; }
-.nav-menu a:hover { color: var(--color-gold); }
+/* gold text on red is only 3.3:1, so small text uses a gold underline instead */
+.nav-menu a:hover, .band-red .social a:hover { text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 3px; color: inherit; }
 .nav-toggle {
   display: none; font: inherit; font-weight: 600; cursor: pointer;
   background: none; color: var(--color-white);
@@ -70,7 +71,7 @@ main { padding-top: var(--nav-height); }
 
 .hero { padding: 5rem 0; display: flex; align-items: center; }
 .hero h1 { font-size: clamp(2.25rem, 6vw, 4rem); max-width: 18ch; }
-.eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; color: var(--color-gold); margin: 0 0 1rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin: 0 0 1rem; border-left: 3px solid var(--color-gold); padding-left: 0.75rem; }
 .tagline { font-size: 1.2rem; max-width: 50ch; margin: 0 0 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 
