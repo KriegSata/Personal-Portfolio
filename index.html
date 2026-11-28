@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name | Portfolio</title>
-  <meta name="description" content="Portfolio of Your Name: selected projects, services and how to get in touch.">
+  <title>Kaleb (KriegSata) | Developer portfolio</title>
+  <meta name="description" content="Kaleb builds AI tools, full-stack web apps and WebGL experiences, including Shellfie, RAGnarock and a restaurant operations PWA.">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <nav class="nav container" aria-label="Main">
-      <a class="nav-logo" href="#hero">Your<span class="gold">Name</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav-logo" href="#hero">Krieg<span class="gold">Sata</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <ul id="nav-menu" class="nav-menu">
         <li><a href="#projects">Projects</a></li>
@@ -23,26 +23,30 @@
   </header>
 
   <main>
-    <section id="hero" class="hero band-red" data-fade>
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <section id="hero" class="hero band-red has-gl" data-fade>
+      <canvas class="gl-tiles" aria-hidden="true"></canvas>
       <div class="container">
-        <p class="eyebrow">Your Name</p>
-        <h1>I build websites that make your ideas <span class="gold">shine</span>.</h1>
-        <p class="tagline">Developer and designer creating clear, fast and memorable digital experiences.</p>
+        <p class="eyebrow">
+          <img class="avatar" src="https://avatars.githubusercontent.com/u/191159968?v=4&amp;s=64" alt="" width="28" height="28">
+          Kaleb &middot; @KriegSata
+        </p>
+        <h1>I build AI tools, web apps and <span class="gold">3D</span> experiences.</h1>
+        <p class="tagline">Currently working on machine learning and learning Kafka. Ask me about Linux, or about coffee.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Work with me</a>
           <a class="btn btn-secondary" href="#projects">See my projects</a>
         </div>
       </div>
+      <button class="motion-toggle" type="button" hidden>Pause animation</button>
     </section>
 
     <section id="stats" class="band-red stats-band" data-fade aria-labelledby="stats-title">
       <div class="container">
         <h2 id="stats-title" class="visually-hidden">Key figures</h2>
         <ul class="stats">
-          <li class="stat"><span class="stat-number">20+</span><span class="stat-label">Projects delivered</span></li>
-          <li class="stat"><span class="stat-number">100%</span><span class="stat-label">Clients who would recommend me</span></li>
-          <li class="stat"><span class="stat-number">3</span><span class="stat-label">Years of experience</span></li>
+          <li class="stat"><span class="stat-number">15</span><span class="stat-label">Public repositories</span></li>
+          <li class="stat"><span class="stat-number">7</span><span class="stat-label">Languages across my repos</span></li>
+          <li class="stat"><span class="stat-number">2024</span><span class="stat-label">Shipping code on GitHub since</span></li>
         </ul>
       </div>
     </section>
@@ -50,41 +54,63 @@
     <section id="projects" class="section" data-fade>
       <div class="container">
         <h2>Selected <span class="gold-dark">projects</span></h2>
+        <!-- Images are GitHub's social preview cards; set a custom one in each repo's settings to change them. -->
         <ul class="projects-grid">
           <li class="project-card">
-            <img src="images/project-1.jpg" alt="Screenshot of Project One homepage" loading="lazy" width="600" height="400">
-            <h3>Project One</h3>
-            <p>A short description of what this project is and what you did on it.</p>
-            <a href="https://example.com">View project</a>
+            <img src="https://opengraph.githubassets.com/1/KriegSata/KuhGungGeng" alt="GitHub preview card for the Shellfie repository" loading="lazy" width="1200" height="600">
+            <h3>Shellfie</h3>
+            <p>A Philippine crab identification assistant. Take or upload a photo and a YOLOv8 classifier suggests the species, backed by a field guide and a reviewer queue.</p>
+            <ul class="tags" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>React</li><li>YOLOv8</li></ul>
+            <a href="https://github.com/KriegSata/KuhGungGeng">View on GitHub</a>
           </li>
           <li class="project-card">
-            <img src="images/project-2.jpg" alt="Screenshot of Project Two dashboard" loading="lazy" width="600" height="400">
-            <h3>Project Two</h3>
-            <p>A short description of what this project is and what you did on it.</p>
-            <a href="https://example.com">View project</a>
+            <img src="https://opengraph.githubassets.com/1/KriegSata/RAGnarock" alt="GitHub preview card for the RAGnarock repository" loading="lazy" width="1200" height="600">
+            <h3>RAGnarock</h3>
+            <p>A local-first knowledge assistant. It indexes your own files and answers questions with source citations, using a local Ollama model when one is available.</p>
+            <ul class="tags" aria-label="Built with"><li>TypeScript</li><li>Node.js</li><li>Ollama</li></ul>
+            <a href="https://github.com/KriegSata/RAGnarock">View on GitHub</a>
           </li>
           <li class="project-card">
-            <img src="images/project-3.jpg" alt="Screenshot of Project Three mobile app" loading="lazy" width="600" height="400">
-            <h3>Project Three</h3>
-            <p>A short description of what this project is and what you did on it.</p>
-            <a href="https://example.com">View project</a>
+            <img src="https://opengraph.githubassets.com/1/KriegSata/BussenggBelll2" alt="GitHub preview card for the Tong Seafood Buffet Operations repository" loading="lazy" width="1200" height="600">
+            <h3>Tong Seafood Buffet Operations</h3>
+            <p>An installable PWA that runs a buffet restaurant, with separate stations for the owner, manager, accountant, kitchen and waiters.</p>
+            <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>PWA</li><li>PostgreSQL</li></ul>
+            <a href="https://github.com/KriegSata/BussenggBelll2">View on GitHub</a>
+          </li>
+          <li class="project-card">
+            <img src="https://opengraph.githubassets.com/1/KriegSata/GDGoC-CTU" alt="GitHub preview card for the GDGoC CTU repository" loading="lazy" width="1200" height="600">
+            <h3>GDGoC CTU identity page</h3>
+            <p>A Three.js hero for Google Developer Groups on Campus CTU: a glass logo that shatters into 28 shards on hover and springs back together.</p>
+            <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>Three.js</li><li>WebGL</li></ul>
+            <a href="https://github.com/KriegSata/GDGoC-CTU">View on GitHub</a>
+          </li>
+          <li class="project-card">
+            <img src="https://opengraph.githubassets.com/1/KriegSata/Interactive-Student-Enrollment-Records-Management-System" alt="GitHub preview card for the Student Enrollment System repository" loading="lazy" width="1200" height="600">
+            <h3>Student Enrollment System</h3>
+            <p>A Java console app with admin and student portals, built to practise object-oriented design. I led a team of three.</p>
+            <ul class="tags" aria-label="Built with"><li>Java</li><li>OOP</li></ul>
+            <a href="https://github.com/KriegSata/Interactive-Student-Enrollment-Records-Management-System">View on GitHub</a>
+          </li>
+          <li class="project-card">
+            <img src="https://opengraph.githubassets.com/1/KriegSata/OceanTest-main" alt="GitHub preview card for the OceanTest fishing game repository" loading="lazy" width="1200" height="600">
+            <h3>OceanTest</h3>
+            <p>A fishing game prototype built in the Godot engine.</p>
+            <ul class="tags" aria-label="Built with"><li>Godot</li><li>GDScript</li></ul>
+            <a href="https://github.com/KriegSata/OceanTest-main">View on GitHub</a>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="references" class="section section-alt" data-fade>
+    <section id="now" class="section section-alt" data-fade>
       <div class="container">
-        <h2>What people <span class="gold-dark">say</span></h2>
-        <ul class="testimonials">
-          <li class="testimonial">
-            <blockquote>"Clear communication and a result that went beyond what we asked for."</blockquote>
-            <p class="author"><strong>Jane Doe</strong>, Founder at Company</p>
-          </li>
-          <li class="testimonial">
-            <blockquote>"Fast, reliable and a pleasure to work with."</blockquote>
-            <p class="author"><strong>John Smith</strong>, Marketing Lead at Agency</p>
-          </li>
+        <h2>Right <span class="gold-dark">now</span></h2>
+        <ul class="now-list">
+          <li><span class="now-label">Working on</span>Machine learning</li>
+          <li><span class="now-label">Learning</span>Apache Kafka</li>
+          <li><span class="now-label">Looking to collaborate on</span>Penetration testing</li>
+          <li><span class="now-label">Ask me about</span>Linux</li>
+          <li><span class="now-label">Fun fact</span>I love coffee</li>
         </ul>
       </div>
     </section>
@@ -95,18 +121,18 @@
         <div class="pillars">
           <div class="pillar">
             <span class="pillar-icon" aria-hidden="true">01</span>
-            <h3>Understand</h3>
-            <p>I start by learning your goals, your audience and what success looks like.</p>
+            <h3>Private by default</h3>
+            <p>Data stays on the user's machine where it can. RAGnarock indexes your files locally, and Shellfie strips photo metadata before storing anything.</p>
           </div>
           <div class="pillar">
             <span class="pillar-icon" aria-hidden="true">02</span>
-            <h3>Design</h3>
-            <p>I shape a clear structure and a visual style that fits your brand.</p>
+            <h3>Secure from the start</h3>
+            <p>Sessions, CSRF checks, rate limits and upload limits go in on day one, not after launch.</p>
           </div>
           <div class="pillar">
             <span class="pillar-icon" aria-hidden="true">03</span>
-            <h3>Build</h3>
-            <p>I deliver fast, accessible code and stay around to refine it.</p>
+            <h3>Tested and documented</h3>
+            <p>My projects come with a one-command setup, automated tests and a README that explains how they work.</p>
           </div>
         </div>
       </div>
@@ -117,43 +143,48 @@
         <h2>Services &amp; <span class="gold-dark">skills</span></h2>
         <div class="services">
           <div class="service">
-            <h3>Websites</h3>
-            <p>Portfolio, business and landing pages that load fast and work on every screen.</p>
+            <h3>AI &amp; machine learning</h3>
+            <p>Image classifiers and retrieval-augmented assistants, from the model to an app people can use.</p>
           </div>
           <div class="service">
-            <h3>Web apps</h3>
-            <p>Interactive tools and dashboards built with modern JavaScript.</p>
+            <h3>Full-stack web apps</h3>
+            <p>PWAs and APIs with Node.js, FastAPI and PostgreSQL, built for real day-to-day operations.</p>
           </div>
           <div class="service">
-            <h3>UI design</h3>
-            <p>Clean layouts and visual identities ready to hand off or build.</p>
+            <h3>3D on the web</h3>
+            <p>WebGL and Three.js scenes that react to the cursor, like the tiles at the top of this page.</p>
           </div>
         </div>
         <ul class="tags" aria-label="Skills">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Accessibility</li><li>Figma</li>
+          <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C</li><li>React</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>PyTorch</li><li>Three.js</li><li>WebGL</li><li>Godot</li><li>Docker</li><li>Linux</li><li>Git</li>
         </ul>
       </div>
     </section>
 
-    <section id="contact" class="band-red contact" data-fade>
+    <section id="contact" class="band-red contact has-gl" data-fade>
+      <canvas class="gl-tiles" aria-hidden="true"></canvas>
       <div class="container">
         <h2>Let's build something <span class="gold">together</span>.</h2>
-        <p><a class="btn btn-primary" href="mailto:you@example.com">Email me</a></p>
-        <p class="email">you@example.com</p>
+        <p>Have a project in mind, or want to team up on a pentest? Send me a message.</p>
+        <p><a class="btn btn-primary" href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/">Message me on LinkedIn</a></p>
+        <!-- No public email on the GitHub profile yet. To add one:
+        <p><a class="btn btn-secondary" href="mailto:you@example.com">Email me</a></p>
+        <p class="email">you@example.com</p> -->
         <ul class="social">
-          <li><a href="https://github.com/your-username">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
+          <li><a href="https://github.com/KriegSata">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/">LinkedIn</a></li>
         </ul>
       </div>
+      <button class="motion-toggle" type="button" hidden>Pause animation</button>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2025 Your Name</p>
+      <p>&copy; <span class="year">2026</span> Kaleb</p>
       <ul class="social">
-        <li><a href="https://github.com/your-username">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/your-username">LinkedIn</a></li>
+        <li><a href="https://github.com/KriegSata">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/michael-angelo-bejona-985424370/">LinkedIn</a></li>
       </ul>
       <a href="#hero">Back to top</a>
     </div>

@@ -28,6 +28,8 @@ const pairs = [
   ['ink on gold (button hover)', 'color-ink', 'color-gold', 4.5],
   ['dark gold on white (focus, headings)', 'color-gold-dark', 'color-white', 3],
   ['dark gold on alt background', 'color-gold-dark', 'color-alt', 3],
+  ['white on deep red (nav pill)', 'color-white', 'color-red-deep', 4.5],
+  ['gold on deep red (nav logo, focus)', 'color-gold', 'color-red-deep', 3],
 ];
 
 let failed = false;
