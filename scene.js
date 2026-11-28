@@ -164,3 +164,104 @@ try {
 } catch {
   canvas.remove(); // plain CSS backgrounds remain
 }
+
+// A second, smaller scene for the stack section: a ring of solid triangles (no glass,
+// so it stays cheap next to the full-screen shards). It turns as the active category changes.
+function initStackGL() {
+  const canvas = document.getElementById('stack-canvas');
+  const section = document.getElementById('skills');
+  if (!canvas || !section) return;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch {
+    canvas.remove();
+    return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 30);
+  camera.position.z = 7;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
+  key.position.set(3, 4, 6);
+  scene.add(key);
+  const warm = new THREE.DirectionalLight(0xd4af37, 1.1);
+  warm.position.set(-4, -2, 2);
+  scene.add(warm);
+
+  const geometry = new THREE.ExtrudeGeometry(roundedTriangleShape(), {
+    depth: 0.28, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05,
+    bevelSegments: 2, curveSegments: 12,
+  });
+  geometry.center();
+  const materials = [0xd4af37, 0xb3121f, 0xfaf6ec].map((color) => new THREE.MeshStandardMaterial({
+    color, roughness: 0.32, metalness: 0.25,
+  }));
+
+  const ring = new THREE.Group();
+  ring.position.x = 2.1; // keep the ring toward the right, off the category labels
+  const count = 15;
+  for (let i = 0; i < count; i++) {
+    const mesh = new THREE.Mesh(geometry, materials[i % materials.length]);
+    const a = (i / count) * Math.PI * 2;
+    mesh.position.set(Math.cos(a) * 2.5, Math.sin(a) * 1.35, Math.sin(a * 2) * 0.45);
+    mesh.rotation.set(a, a * 0.4, 0);
+    mesh.scale.setScalar(0.26 + (i % 4) * 0.05);
+    ring.add(mesh);
+  }
+  scene.add(ring);
+
+  let paused = false;
+  let visible = true;
+  let frame = 0;
+  let spin = 0;
+  let offset = 0;
+  window.addEventListener('portfolio:motion', (e) => {
+    paused = e.detail.paused;
+    if (!paused) play();
+  });
+
+  const resize = () => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  const draw = () => {
+    const w = canvas.clientWidth;
+    if (w && canvas.width !== Math.round(w * renderer.getPixelRatio())) resize();
+    const categories = 5;
+    const target = (+section.dataset.active || 0) * (Math.PI * 2 / categories);
+    offset += (target - offset) * 0.08;
+    if (!paused) spin += 0.004;
+    ring.rotation.y = spin + offset;
+    ring.rotation.x = Math.sin(spin * 2) * 0.12;
+    renderer.render(scene, camera);
+  };
+  const loop = () => {
+    draw();
+    frame = paused || !visible ? 0 : requestAnimationFrame(loop);
+  };
+  function play() {
+    if (!frame && !paused && visible) frame = requestAnimationFrame(loop);
+  }
+
+  resize();
+  window.addEventListener('resize', () => { resize(); if (!frame) draw(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { resize(); if (!frame) draw(); }).observe(canvas);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      play();
+    }).observe(canvas);
+  }
+  // Spins even when the OS asks for reduced motion; the Pause button stops it, same as the hero shards.
+  play();
+}
+
+initStackGL();

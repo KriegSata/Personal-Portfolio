@@ -26,8 +26,6 @@
   </div>
   <a class="skip-link" href="#hero">Skip to content</a>
 
-  <canvas id="gl-canvas" aria-hidden="true"></canvas>
-
   <header class="site-header" data-on="dark">
     <a class="brand" href="#hero">Krieg<span class="gold">Sata</span></a>
     <nav class="nav-pill" aria-label="Main">
@@ -36,6 +34,7 @@
         <li><a href="#projects">Projects</a></li>
         <li><a href="#now">Now</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Stack</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -44,6 +43,7 @@
 
   <main id="main">
     <section id="hero" class="hero band-red" data-theme="dark">
+      <canvas id="gl-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <p class="eyebrow">
           <img class="avatar" src="https://avatars.githubusercontent.com/u/191159968?v=4&amp;s=64" alt="" width="28" height="28">
@@ -139,14 +139,17 @@
 
     <section id="statement" class="statement" data-theme="dark">
       <div class="statement-pin">
-        <div class="container">
+        <div class="container statement-layout">
+          <div class="statement-track" aria-hidden="true"><span></span></div>
+          <div>
           <h2 class="display" data-scrub>Built <span class="gold">right</span>.</h2>
           <ul class="checklist">
             <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Private by default</strong> &mdash; data stays on the user's machine where it can.</span></li>
             <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Secure from day one</strong> &mdash; sessions, CSRF checks, rate limits and upload limits go in first.</span></li>
             <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Tested &amp; documented</strong> &mdash; one-command setup, automated tests, READMEs that explain how it works.</span></li>
-            <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Accessible by default</strong> &mdash; keyboard, contrast and motion controls on every project.</span></li>
+            <li><span class="check" aria-hidden="true">&#10003;</span><span><strong>Readable by default</strong> &mdash; keyboard, contrast and clear type on every screen.</span></li>
           </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -181,7 +184,7 @@
 
     <section id="services" class="section" data-theme="light">
       <div class="container">
-        <h2 class="display" data-scrub>Services <span class="accent">&amp; skills</span></h2>
+        <h2 class="display" data-scrub>Services</h2>
         <ul class="service-lines">
           <li data-fade>
             <span class="line">AI &amp; machine learning</span>
@@ -196,13 +199,45 @@
             <p>WebGL and Three.js scenes that react to the cursor, like the shards floating behind this page.</p>
           </li>
         </ul>
-        <ul class="tags" aria-label="Skills" data-fade>
-          <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>C</li><li>React</li><li>FastAPI</li><li>Node.js</li><li>PostgreSQL</li><li>PyTorch</li><li>Three.js</li><li>WebGL</li><li>Godot</li><li>Docker</li><li>Linux</li><li>Git</li>
-        </ul>
+      </div>
+    </section>
+
+    <section id="skills" class="skills" data-theme="dark" data-active="0">
+      <div class="skills-pin">
+        <div class="container skills-layout">
+          <h2 class="display" data-scrub>The <span class="gold">stack</span></h2>
+          <div class="stack-board">
+            <div class="stack-nav" role="tablist" aria-label="Stack categories">
+              <button type="button" role="tab" id="tab-lang" aria-controls="panel-lang" aria-selected="true">Languages</button>
+              <button type="button" role="tab" id="tab-cloud" aria-controls="panel-cloud" aria-selected="false" tabindex="-1">Cloud &amp; platforms</button>
+              <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Databases</button>
+              <button type="button" role="tab" id="tab-frame" aria-controls="panel-frame" aria-selected="false" tabindex="-1">Frameworks</button>
+              <button type="button" role="tab" id="tab-ops" aria-controls="panel-ops" aria-selected="false" tabindex="-1">Tools &amp; DevOps</button>
+            </div>
+            <div class="stack-panels">
+              <ul id="panel-lang" class="stack-pills" role="tabpanel" aria-labelledby="tab-lang">
+                <li>C</li><li>C++</li><li>C#</li><li>Java</li><li>PHP</li><li>Python</li><li>Bash</li><li>JavaScript</li><li>TypeScript</li>
+              </ul>
+              <ul id="panel-cloud" class="stack-pills" role="tabpanel" aria-labelledby="tab-cloud">
+                <li>Cloudflare</li><li>Firebase</li><li>Google Cloud</li><li>AWS</li><li>Vercel</li><li>Netlify</li><li>Render</li><li>Hostinger VPS</li><li>Tailscale</li><li>WireGuard</li>
+              </ul>
+              <ul id="panel-data" class="stack-pills" role="tabpanel" aria-labelledby="tab-data">
+                <li>MariaDB</li><li>PostgreSQL</li><li>MongoDB</li><li>MySQL</li><li>Redis</li><li>SQLite</li>
+              </ul>
+              <ul id="panel-frame" class="stack-pills" role="tabpanel" aria-labelledby="tab-frame">
+                <li>Bootstrap</li><li>FastAPI</li><li>Flask</li><li>Flutter</li><li>JavaFX</li><li>jQuery</li><li>Node.js</li><li>Next.js</li><li>Spring</li><li>Web3.js</li><li>Apache ECharts</li><li>node-postgres</li><li>TensorFlow</li><li>PyTorch</li>
+              </ul>
+              <ul id="panel-ops" class="stack-pills" role="tabpanel" aria-labelledby="tab-ops">
+                <li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>GitLab CI</li><li>SVN</li><li>Apache Maven</li><li>Apache HTTP Server</li><li>Apache Tomcat</li><li>Apache Kafka</li><li>Gradle</li><li>npm</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>PowerShell</li><li>Postman</li><li>PWA</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="contact" class="contact band-red" data-theme="dark">
+      <div class="contact-ring" aria-hidden="true"></div>
       <div class="container">
         <h2 class="display contact-title" data-scrub>Let's build <span class="gold">something</span> together</h2>
         <p data-fade>Have a project in mind, or want to team up on a pentest? Send me a message.</p>
@@ -226,6 +261,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#now">Now</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="#skills">Stack</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -242,7 +278,5 @@
       <a href="#hero">Back to top</a>
     </div>
   </footer>
-
-  <button class="motion-toggle" type="button" aria-pressed="false">Pause animation</button>
 </body>
 </html>

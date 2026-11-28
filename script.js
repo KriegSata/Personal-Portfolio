@@ -26,13 +26,12 @@ function initNavToggle() {
 
 function initFadeIn() {
   const sections = document.querySelectorAll('[data-fade]');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Stagger siblings so cards and list items rise one after another.
   sections.forEach((el) => {
     const i = [...el.parentElement.children].indexOf(el);
     el.style.transitionDelay = Math.min(i, 4) * 80 + 'ms';
   });
-  if (reduced || !('IntersectionObserver' in window)) {
+  if (!('IntersectionObserver' in window)) {
     sections.forEach((s) => s.classList.add('is-visible'));
     return;
   }
@@ -87,11 +86,7 @@ function splitWords(el) {
 // rising while the panel is still leaving.
 function initLoader() {
   const loader = document.getElementById('loader');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!loader || reduced) {
-    loader?.remove();
-    return Promise.resolve();
-  }
+  if (!loader) return Promise.resolve();
   document.body.classList.add('loading');
   let finished = false;
   return new Promise((resolve) => {
@@ -129,15 +124,9 @@ function initHeroReveal() {
 // Values are written continuously from scroll position (no CSS transition), so the
 // text follows the wheel in both directions like the reference's GSAP scrub.
 function initScrub() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const headings = [...document.querySelectorAll('[data-scrub]')].map((el) => ({ el, words: splitWords(el) }));
   const statement = document.querySelector('.statement');
   const checks = statement ? [...statement.querySelectorAll('.checklist li')] : [];
-  if (reduced) {
-    headings.forEach(({ words }) => words.forEach((w) => w.classList.add('on')));
-    checks.forEach((li) => li.classList.add('on'));
-    return;
-  }
   // Scrub-controlled elements are driven directly every frame; masks hide the words,
   // so opacity stays 1 and only the y position moves.
   headings.forEach(({ words }) => words.forEach((w) => {
@@ -163,6 +152,7 @@ function initScrub() {
       const r = statement.getBoundingClientRect();
       const span = r.height - vh;
       const p = span > 0 ? clamp01(-r.top / span) : 1;
+      statement.style.setProperty('--fill', String(p));
       const n = checks.length;
       checks.forEach((li, i) => {
         const lp = clamp01(p * 1.15 * (n * 0.5 + 1) - i * 0.5);
@@ -183,19 +173,6 @@ function initScrub() {
   }, { passive: true });
   window.addEventListener('resize', update);
   update();
-}
-
-// One button pauses all long-running motion (WebGL + marquee). WCAG 2.2.2.
-function initMotionToggle() {
-  const button = document.querySelector('.motion-toggle');
-  let paused = false;
-  button.addEventListener('click', () => {
-    paused = !paused;
-    document.body.classList.toggle('paused', paused);
-    button.textContent = paused ? 'Play animation' : 'Pause animation';
-    button.setAttribute('aria-pressed', String(paused));
-    window.dispatchEvent(new CustomEvent('portfolio:motion', { detail: { paused } }));
-  });
 }
 
 // The fixed header sits over alternating dark/light sections: flip its theme
@@ -224,11 +201,70 @@ function initHeaderTheme() {
   update();
 }
 
+// The service line nearest the middle of the screen turns solid, like the reference's expertise wall.
+function initServices() {
+  const items = [...document.querySelectorAll('.service-lines li')];
+  if (!items.length) return;
+  const update = () => {
+    const mid = window.innerHeight * 0.55;
+    let best = -1;
+    let bestD = window.innerHeight * 0.45;
+    items.forEach((li, i) => {
+      const r = li.getBoundingClientRect();
+      const d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    items.forEach((li, i) => li.classList.toggle('is-on', i === best));
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+// Stack categories: scrolling the pinned section swaps the list; the buttons do the same.
+// scene.js reads #skills[data-active] to turn the triangle ring.
+function initStack() {
+  const section = document.getElementById('skills');
+  if (!section) return;
+  const tabs = [...section.querySelectorAll('[role="tab"]')];
+  const panels = [...section.querySelectorAll('[role="tabpanel"]')];
+  let index = 0;
+  const show = (i) => {
+    index = (i + tabs.length) % tabs.length;
+    section.dataset.active = String(index);
+    tabs.forEach((tab, n) => {
+      const on = n === index;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((panel, n) => { panel.hidden = n !== index; });
+  };
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+  section.querySelector('.stack-nav').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    show(index + (e.key === 'ArrowRight' ? 1 : -1));
+    tabs[index].focus();
+  });
+  show(0);
+  const update = () => {
+    const r = section.getBoundingClientRect();
+    const span = r.height - window.innerHeight;
+    if (span <= 0 || r.bottom < 0 || r.top > window.innerHeight) return;
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    const next = Math.min(tabs.length - 1, Math.floor(p * tabs.length));
+    if (next !== index) show(next);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+}
+
 initNavToggle();
 initFadeIn();
-initMotionToggle();
 initHeaderTheme();
 initScrub();
+initServices();
+initStack();
 document.querySelector('.hero')?.classList.add('pre'); // hero sub-elements wait for the loader
 initLoader().then(initHeroReveal);
 document.querySelectorAll('.year').forEach((el) => { el.textContent = new Date().getFullYear(); });
